@@ -1,0 +1,574 @@
+diff --git a/web/src/i18n/locales/en/trends.ts b/web/src/i18n/locales/en/trends.ts
+index 638dd73e..65d2a33c 100644
+--- a/web/src/i18n/locales/en/trends.ts
++++ b/web/src/i18n/locales/en/trends.ts
+@@ -188,4 +188,17 @@ export default {
+   'trends.stability.drawer.unfilterable': 'This identifier is redacted and cannot be matched to request records',
+   'trends.stability.drawer.lookup_unavailable': 'Matching request records cannot be queried for this scope',
+   'trends.stability.drawer.more_in_requests': 'Showing the latest {n} records; open Request records for the full list.',
++  'trends.pool.title': 'Quota pool',
++  'trends.pool.accounts': '{n} accounts',
++  'trends.pool.remaining': 'Remaining',
++  'trends.pool.of_capacity': 'of {n}',
++  'trends.pool.pool_empty': 'Pool empty',
++  'trends.pool.not_by': 'Not by {at}',
++  'trends.pool.first_empty': 'First empty',
++  'trends.pool.none_before_reset': 'None before reset',
++  'trends.pool.next_reset': 'Next reset',
++  'trends.pool.recorded': 'Recorded',
++  'trends.pool.projected': 'Projected',
++  'trends.pool.burn_last': 'Burn, last {n}h',
++  'trends.pool.now': 'Now',
+ } satisfies Translation<typeof source>;
+diff --git a/web/src/i18n/locales/ms/trends.ts b/web/src/i18n/locales/ms/trends.ts
+index fc107ebf..c5363452 100644
+--- a/web/src/i18n/locales/ms/trends.ts
++++ b/web/src/i18n/locales/ms/trends.ts
+@@ -188,4 +188,17 @@ export default {
+   'trends.stability.drawer.unfilterable': 'Pengecam ini telah disunting dan tidak dapat dipadankan dengan rekod permintaan',
+   'trends.stability.drawer.lookup_unavailable': 'Rekod permintaan sepadan tidak dapat ditanya untuk skop ini',
+   'trends.stability.drawer.more_in_requests': 'Menunjukkan {n} rekod terkini; buka Rekod permintaan untuk senarai penuh.',
++  'trends.pool.title': 'Kumpulan kuota',
++  'trends.pool.accounts': '{n} akaun',
++  'trends.pool.remaining': 'Baki',
++  'trends.pool.of_capacity': 'daripada {n}',
++  'trends.pool.pool_empty': 'Kumpulan habis',
++  'trends.pool.not_by': 'Tidak sebelum {at}',
++  'trends.pool.first_empty': 'Habis pertama',
++  'trends.pool.none_before_reset': 'Tiada sebelum set semula',
++  'trends.pool.next_reset': 'Set semula seterusnya',
++  'trends.pool.recorded': 'Direkod',
++  'trends.pool.projected': 'Unjuran',
++  'trends.pool.burn_last': 'Penggunaan, {n}j terakhir',
++  'trends.pool.now': 'Kini',
+ } satisfies Translation<typeof source>;
+diff --git a/web/src/i18n/locales/vi/trends.ts b/web/src/i18n/locales/vi/trends.ts
+index f2ab6d61..adb54535 100644
+--- a/web/src/i18n/locales/vi/trends.ts
++++ b/web/src/i18n/locales/vi/trends.ts
+@@ -188,4 +188,17 @@ export default {
+   'trends.stability.drawer.unfilterable': 'Định danh này đã bị ẩn nên không thể đối chiếu với bản ghi request',
+   'trends.stability.drawer.lookup_unavailable': 'Không thể truy vấn bản ghi request phù hợp cho phạm vi này',
+   'trends.stability.drawer.more_in_requests': 'Đang hiển thị {n} bản ghi mới nhất; mở Bản ghi request để xem toàn bộ.',
++  'trends.pool.title': 'Nhóm hạn mức',
++  'trends.pool.accounts': '{n} tài khoản',
++  'trends.pool.remaining': 'Còn lại',
++  'trends.pool.of_capacity': 'trên {n}',
++  'trends.pool.pool_empty': 'Nhóm cạn',
++  'trends.pool.not_by': 'Không trước {at}',
++  'trends.pool.first_empty': 'Cạn đầu tiên',
++  'trends.pool.none_before_reset': 'Không có trước khi đặt lại',
++  'trends.pool.next_reset': 'Lần đặt lại tới',
++  'trends.pool.recorded': 'Đã ghi',
++  'trends.pool.projected': 'Dự báo',
++  'trends.pool.burn_last': 'Tiêu hao, {n} giờ qua',
++  'trends.pool.now': 'Hiện tại',
+ } satisfies Translation<typeof source>;
+diff --git a/web/src/i18n/locales/zh-Hant/trends.ts b/web/src/i18n/locales/zh-Hant/trends.ts
+index 665787d6..72ce241c 100644
+--- a/web/src/i18n/locales/zh-Hant/trends.ts
++++ b/web/src/i18n/locales/zh-Hant/trends.ts
+@@ -188,4 +188,17 @@ export default {
+   'trends.stability.drawer.unfilterable': '目前對象的識別碼已去識別化，無法直接關聯請求記錄',
+   'trends.stability.drawer.lookup_unavailable': '目前範圍無法直接查詢符合的請求記錄',
+   'trends.stability.drawer.more_in_requests': '此處展示最近 {n} 條，完整清單請在請求記錄中查看。',
++  'trends.pool.title': '配額池',
++  'trends.pool.accounts': '{n} 個帳號',
++  'trends.pool.remaining': '剩餘',
++  'trends.pool.of_capacity': '共 {n}',
++  'trends.pool.pool_empty': '配額池耗盡',
++  'trends.pool.not_by': '{at} 前不會',
++  'trends.pool.first_empty': '首個耗盡',
++  'trends.pool.none_before_reset': '重置前無',
++  'trends.pool.next_reset': '下次重置',
++  'trends.pool.recorded': '已記錄',
++  'trends.pool.projected': '預測',
++  'trends.pool.burn_last': '近 {n} 小時消耗',
++  'trends.pool.now': '現在',
+ } satisfies Translation<typeof source>;
+diff --git a/web/src/i18n/locales/zh/trends.ts b/web/src/i18n/locales/zh/trends.ts
+index a20297b6..808d40d0 100644
+--- a/web/src/i18n/locales/zh/trends.ts
++++ b/web/src/i18n/locales/zh/trends.ts
+@@ -185,4 +185,17 @@ export default {
+   'trends.stability.drawer.unfilterable': '当前对象的标识已脱敏，无法直接关联请求记录',
+   'trends.stability.drawer.lookup_unavailable': '当前范围无法直接查询匹配的请求记录',
+   'trends.stability.drawer.more_in_requests': '此处展示最近 {n} 条，完整列表请在请求记录中查看。',
++  'trends.pool.title': '配额池',
++  'trends.pool.accounts': '{n} 个账号',
++  'trends.pool.remaining': '剩余',
++  'trends.pool.of_capacity': '共 {n}',
++  'trends.pool.pool_empty': '配额池耗尽',
++  'trends.pool.not_by': '{at} 前不会',
++  'trends.pool.first_empty': '首个耗尽',
++  'trends.pool.none_before_reset': '重置前无',
++  'trends.pool.next_reset': '下次重置',
++  'trends.pool.recorded': '已记录',
++  'trends.pool.projected': '预测',
++  'trends.pool.burn_last': '近 {n} 小时消耗',
++  'trends.pool.now': '现在',
+ };
+diff --git a/web/src/pages/trends/TrendsPage.tsx b/web/src/pages/trends/TrendsPage.tsx
+index e2577c9b..3d722e3e 100644
+--- a/web/src/pages/trends/TrendsPage.tsx
++++ b/web/src/pages/trends/TrendsPage.tsx
+@@ -43,6 +43,7 @@ import { useIsRouteActive, useIsRoutePollingActive } from '../../performance/rou
+ import { isDemoMode } from '../../types/demoMode';
+ import { InsightsRangeControl } from '../insights/components/InsightsRangeControl';
+ import { QuotaBurnPanel } from './components/QuotaBurnPanel';
++import { QuotaPoolPanel } from './components/QuotaPoolPanel';
+ import { PerformancePanel } from './components/PerformancePanel';
+ import { MoversPanel } from './components/MoversPanel';
+ import { StabilityPanel } from './components/StabilityPanel';
+@@ -591,6 +592,7 @@ export const TrendsPage: React.FC = () => {
+         nowMs={quotaNowMs}
+         resolveNowMs={resolveQuotaNowMs}
+       />
++      <QuotaPoolPanel data={quota} nowMs={quotaNowMs} />
+       {!isUsageUncaptured && usageQuery.isError && (
+         <LoadFailure tone="warning" title={t('trends.error_title')} error={usageQuery.error} onRetry={() => void usageQuery.refetch()} />
+       )}
+diff --git a/web/src/pages/trends/components/QuotaPoolPanel.tsx b/web/src/pages/trends/components/QuotaPoolPanel.tsx
+new file mode 100644
+index 00000000..04f7ea56
+--- /dev/null
++++ b/web/src/pages/trends/components/QuotaPoolPanel.tsx
+@@ -0,0 +1,203 @@
++import React from 'react';
++import { Area, CartesianGrid, ComposedChart, Line, ReferenceDot, ReferenceLine, XAxis, YAxis } from 'recharts';
++import { ChartContainer, type ChartConfig } from '@/components/ui/chart';
++import { Segmented } from '@/components/ui/segmented';
++import { Panel } from '../../../components/common/Panel';
++import { PanelTitle } from '../../../components/common/PanelTitle';
++import { CredentialMark } from '../../../components/LobeIcon';
++import { usePluginMultiPortalKeys, usePluginOAuthLogos } from '../../../hooks/usePluginOAuthLogos';
++import { credentialBrandIdentity } from '../../../types/credentialIdentity';
++import { providerDisplayName } from '../../../types/providerMetadata';
++import type { TrendsQuotaCredential, TrendsQuotaResponse } from '../../../types/trends';
++import { useT } from '../../../i18n';
++import { useTheme } from '../../../theme/ThemeContext';
++import dayjs from '../../../utils/time';
++import { useTimeZone } from '../../../utils/TimeZoneProvider';
++import { formatPercent } from '../trendsLogic';
++import { buildQuotaPool, groupQuotaByProvider, poolMembers, poolPeriods } from '../quotaPoolLogic';
++import styles from '../trends.module.css';
++
++const CHART_HEIGHT = 300;
++const BURN_SPANS = [1, 3, 6] as const;
++
++/** Local midnights for a multi-day chart, else every few hours, so labels never crowd. */
++function poolTicks(start: number, end: number, isMultiDay: boolean): number[] {
++  const ticks: number[] = [];
++  if (isMultiDay) {
++    for (let d = dayjs(start).startOf('day').add(1, 'day'); d.valueOf() < end; d = d.add(1, 'day')) ticks.push(d.valueOf());
++    return ticks;
++  }
++  const stepMs = Math.max(1, Math.round((end - start) / 3_600_000 / 8)) * 3_600_000;
++  for (let t = Math.ceil(start / stepMs) * stepMs; t < end; t += stepMs) ticks.push(t);
++  return ticks;
++}
++
++function periodLabel(hours: number): string {
++  return hours % 24 === 0 ? `${hours / 24}d` : `${hours}h`;
++}
++
++const PoolCard: React.FC<{ provider: string; items: TrendsQuotaCredential[]; nowMs: number }> = ({ provider, items, nowMs }) => {
++  const t = useT();
++  const { theme } = useTheme();
++  const pluginLogos = usePluginOAuthLogos();
++  const multiPortalKeys = usePluginMultiPortalKeys();
++  const periods = React.useMemo(() => poolPeriods(items), [items]);
++  // The longest window (weekly for Claude and Codex) is the one a pool runs dry on.
++  const [period, setPeriod] = React.useState<number | undefined>(undefined);
++  const [burnHours, setBurnHours] = React.useState<number>(3);
++  const activePeriod = period !== undefined && periods.includes(period) ? period : periods[periods.length - 1];
++  const pool = React.useMemo(
++    () => (activePeriod === undefined ? null : buildQuotaPool(poolMembers(items, activePeriod), nowMs, burnHours)),
++    [activePeriod, burnHours, items, nowMs],
++  );
++  if (!pool) return null;
++
++  const id = `pool-${provider.replace(/[^a-z0-9]/gi, '')}`;
++  const color = theme.palette.warn;
++  const config: ChartConfig = {
++    recorded: { label: t('trends.pool.recorded'), color },
++    projected: { label: t('trends.pool.projected'), color },
++  };
++  const brand = credentialBrandIdentity(items[0].provider, { oauth_provider: items[0].oauth_provider }, multiPortalKeys);
++  const isMultiDay = pool.end - pool.start > 36 * 3_600_000;
++  const tick = (ms: number) => dayjs(ms).format(isMultiDay ? 'MM-DD' : 'HH:mm');
++  const instant = (ms: number) => dayjs(ms).format('MM-DD HH:mm');
++  const ticks = poolTicks(pool.start, pool.end, isMultiDay);
++
++  return (
++    <div className={styles.section} data-testid={`trends-pool-${provider}`}>
++      <div className={styles['quota-toolbar']} style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
++        <CredentialMark credential={brand} pluginLogos={pluginLogos} size={16} />
++        <strong>{providerDisplayName(provider)}</strong>
++        <span className={styles['tone-muted']}>{t('trends.pool.accounts', { n: pool.members })}</span>
++        <span className={styles['tone-muted']} style={{ marginInlineStart: 'auto' }}>{t('trends.quota.fact.burn')}</span>
++        <Segmented
++          size="sm"
++          value={String(burnHours)}
++          onChange={(next) => setBurnHours(Number(next))}
++          aria-label={t('trends.quota.fact.burn')}
++          options={BURN_SPANS.map((hours) => ({ value: String(hours), label: `${hours}h` }))}
++        />
++        {periods.length > 1 && (
++          <Segmented
++            size="sm"
++            value={String(activePeriod)}
++            onChange={(next) => setPeriod(Number(next))}
++            aria-label={t('trends.quota.window_label')}
++            options={periods.map((hours) => ({ value: String(hours), label: periodLabel(hours) }))}
++          />
++        )}
++      </div>
++      <dl className={styles['quota-figures']}>
++        <div className={styles['quota-figure']}>
++          <dt>{t('trends.pool.remaining')}</dt>
++          <dd>
++            {formatPercent(pool.remaining)}{' '}
++            <span className={styles['tone-muted']} style={{ fontSize: 'var(--text-xs)', fontWeight: 400 }}>
++              {t('trends.pool.of_capacity', { n: formatPercent(pool.capacity) })}
++            </span>
++          </dd>
++        </div>
++        <div className={styles['quota-figure']}>
++          <dt>{t('trends.pool.pool_empty')}</dt>
++          <dd data-tone={pool.poolEmptyAt !== undefined ? 'danger' : undefined}>
++            {pool.poolEmptyAt !== undefined ? instant(pool.poolEmptyAt) : t('trends.pool.not_by', { at: dayjs(pool.end).format('MM-DD') })}
++          </dd>
++        </div>
++        <div className={styles['quota-figure']}>
++          <dt>{t('trends.pool.first_empty')}</dt>
++          <dd data-tone={pool.firstEmptyAt !== undefined ? 'warn' : undefined}>
++            {pool.firstEmptyAt !== undefined ? instant(pool.firstEmptyAt) : t('trends.pool.none_before_reset')}
++          </dd>
++        </div>
++        {pool.nextReset && (
++          <div className={styles['quota-figure']}>
++            <dt>{t('trends.pool.next_reset')}</dt>
++            <dd>{`+${formatPercent(pool.nextReset.gain)} ${instant(pool.nextReset.t)}`}</dd>
++          </div>
++        )}
++        <div className={styles['quota-figure']}>
++          <dt>{t('trends.pool.burn_last', { n: burnHours })}</dt>
++          <dd>{t('trends.quota.fact.burn_value', { rate: formatPercent(pool.burnPerHour, 2) })}</dd>
++        </div>
++      </dl>
++      <ChartContainer
++        config={config}
++        role="img"
++        aria-label={t('trends.pool.title')}
++        style={{ height: CHART_HEIGHT }}
++        initialDimension={{ width: 760, height: CHART_HEIGHT }}
++      >
++        <ComposedChart data={pool.points} margin={{ top: 28, right: 16, bottom: 0, left: 0 }}>
++          <defs>
++            <linearGradient id={`${id}-fill`} x1="0" y1="0" x2="0" y2="1">
++              <stop offset="0%" stopColor={color} stopOpacity={0.28} />
++              <stop offset="100%" stopColor={color} stopOpacity={0.02} />
++            </linearGradient>
++          </defs>
++          <CartesianGrid vertical={false} stroke={theme.palette.borderSoft} />
++          <XAxis
++            dataKey="t"
++            type="number"
++            scale="time"
++            domain={[pool.start, pool.end]}
++            ticks={ticks}
++            tickFormatter={tick}
++            interval="preserveStartEnd"
++            minTickGap={24}
++            tickLine={false}
++            axisLine={false}
++            stroke={theme.palette.muted}
++            fontSize={12}
++          />
++          <YAxis
++            domain={[0, pool.capacity]}
++            ticks={[0, pool.capacity / 2, pool.capacity]}
++            tickFormatter={(v: number) => `${v}%`}
++            tickLine={false}
++            axisLine={false}
++            width={48}
++            stroke={theme.palette.muted}
++            fontSize={12}
++          />
++          <Area dataKey="recorded" type="linear" stroke="none" fill={`url(#${id}-fill)`} isAnimationActive={false} connectNulls={false} />
++          <Area dataKey="projected" type="linear" stroke="none" fill={`url(#${id}-fill)`} fillOpacity={0.6} isAnimationActive={false} connectNulls={false} />
++          <Line dataKey="recorded" type="linear" stroke={color} strokeWidth={2} dot={false} isAnimationActive={false} connectNulls={false} />
++          <Line dataKey="projected" type="linear" stroke={color} strokeWidth={2} strokeDasharray="5 4" dot={false} isAnimationActive={false} connectNulls={false} />
++          <ReferenceLine
++            x={nowMs}
++            stroke={theme.palette.muted}
++            strokeOpacity={0.5}
++            label={{ value: t('trends.pool.now'), position: 'top', fill: theme.palette.muted, fontSize: 12 }}
++          />
++          <ReferenceDot x={nowMs} y={pool.remaining} r={4} fill={color} stroke={theme.palette.bg} />
++          {pool.resets.map((reset) => (
++            <ReferenceDot
++              key={reset.t}
++              x={reset.t}
++              y={reset.remaining}
++              r={0}
++              label={{ value: `+${Math.round(reset.gain)}%`, position: 'top', fill: theme.palette.muted, fontSize: 12 }}
++            />
++          ))}
++        </ComposedChart>
++      </ChartContainer>
++    </div>
++  );
++};
++
++export const QuotaPoolPanel: React.FC<{ data: TrendsQuotaResponse | undefined; nowMs: number }> = ({ data, nowMs }) => {
++  const t = useT();
++  useTimeZone();
++  const groups = React.useMemo(() => groupQuotaByProvider(data?.items ?? []), [data]);
++  if (groups.size === 0) return null;
++  return (
++    <Panel id="trends-pool" className={styles.section} data-testid="trends-pool" title={<PanelTitle>{t('trends.pool.title')}</PanelTitle>}>
++      <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
++        {[...groups].map(([provider, items]) => (
++          <PoolCard key={provider} provider={provider} items={items} nowMs={nowMs} />
++        ))}
++      </div>
++    </Panel>
++  );
++};
+diff --git a/web/src/pages/trends/quotaPoolLogic.ts b/web/src/pages/trends/quotaPoolLogic.ts
+new file mode 100644
+index 00000000..57b0170a
+--- /dev/null
++++ b/web/src/pages/trends/quotaPoolLogic.ts
+@@ -0,0 +1,182 @@
++import type { TrendsQuotaCredential, TrendsQuotaWindow } from '../../types/trends';
++import { chartableWindows } from './trendsLogic';
++
++const HOUR_MS = 3_600_000;
++const SAMPLES = 240;
++
++export interface QuotaPoolMember {
++  credential: TrendsQuotaCredential;
++  window: TrendsQuotaWindow;
++}
++
++export interface QuotaPoolPoint {
++  t: number;
++  /** Pool remaining from recorded readings (up to now). */
++  recorded?: number;
++  /** Pool remaining projected at today's burn rate (from now on). */
++  projected?: number;
++}
++
++export interface QuotaPoolReset {
++  t: number;
++  remaining: number;
++  /** Percentage points the pool gains at this reset. */
++  gain: number;
++}
++
++export interface QuotaPool {
++  members: number;
++  capacity: number;
++  remaining: number;
++  /** Sum of the members' burn rates, in percentage points per hour. */
++  burnPerHour: number;
++  start: number;
++  end: number;
++  points: QuotaPoolPoint[];
++  resets: QuotaPoolReset[];
++  /** First instant the projected pool reaches zero inside the chart, if any. */
++  poolEmptyAt?: number;
++  /** Earliest member that is projected to run out before its own reset (or already has). */
++  firstEmptyAt?: number;
++  nextReset?: QuotaPoolReset;
++}
++
++/** Credentials grouped by provider, in first-seen order. */
++export function groupQuotaByProvider(items: readonly TrendsQuotaCredential[]): Map<string, TrendsQuotaCredential[]> {
++  const groups = new Map<string, TrendsQuotaCredential[]>();
++  for (const item of items) {
++    if (chartableWindows(item).length === 0) continue;
++    const key = item.oauth_provider || item.provider;
++    groups.set(key, [...(groups.get(key) ?? []), item]);
++  }
++  return groups;
++}
++
++/** The distinct window periods (hours) a group offers, shortest first. */
++export function poolPeriods(items: readonly TrendsQuotaCredential[]): number[] {
++  const periods = new Set<number>();
++  for (const item of items) for (const w of chartableWindows(item)) if (w.period_hours) periods.add(w.period_hours);
++  return [...periods].sort((a, b) => a - b);
++}
++
++/** Each credential's standard window with the given period (one per credential). */
++export function poolMembers(items: readonly TrendsQuotaCredential[], periodHours: number): QuotaPoolMember[] {
++  const members: QuotaPoolMember[] = [];
++  for (const credential of items) {
++    const windows = chartableWindows(credential).filter((w) => w.period_hours === periodHours);
++    // ponytail: model-scoped windows are skipped when a standard one exists, so a credential counts once.
++    const window = windows.find((w) => !w.scope || w.scope === 'standard') ?? windows[0];
++    if (window) members.push({ credential, window });
++  }
++  return members;
++}
++
++function clampUsed(used: number): number {
++  return Math.min(100, Math.max(0, used));
++}
++
++/** Used share of one window at instant `t`: recorded buckets before `now`, burn-rate projection after. */
++export function memberUsedAt(window: TrendsQuotaWindow, t: number, now: number, rate = window.burn_rate_per_hour ?? 0): number {
++  if (t <= now) {
++    if (t >= now) return clampUsed(window.used_percent);
++    // Straight lines between readings, ending at the live reading, so a sparse history reads as a slope.
++    let prev = { t: window.cycle_start_ms, used: 0 };
++    const readings = window.buckets.filter((b) => !b.is_forecast && b.end_ms < now).map((b) => ({ t: b.end_ms, used: b.used_percent }));
++    for (const next of [...readings, { t: now, used: window.used_percent }]) {
++      if (next.t >= t) {
++        const span = next.t - prev.t;
++        return clampUsed(span > 0 ? prev.used + ((next.used - prev.used) * (t - prev.t)) / span : next.used);
++      }
++      prev = next;
++    }
++    return clampUsed(window.used_percent);
++  }
++  rate = Math.max(0, rate);
++  const periodMs = (window.period_hours ?? 0) * HOUR_MS;
++  if (t < window.cycle_reset_ms || periodMs <= 0) {
++    return clampUsed(window.used_percent + (rate * (t - now)) / HOUR_MS);
++  }
++  // "Future usage: same as now": every later cycle starts at 0 and burns at today's rate.
++  const lastReset = window.cycle_reset_ms + Math.floor((t - window.cycle_reset_ms) / periodMs) * periodMs;
++  return clampUsed((rate * (t - lastReset)) / HOUR_MS);
++}
++
++/** Reset instants of one window inside (from, to]. */
++function resetTimes(window: TrendsQuotaWindow, from: number, to: number): number[] {
++  const periodMs = (window.period_hours ?? 0) * HOUR_MS;
++  const times: number[] = [];
++  for (let r = window.cycle_reset_ms; r <= to; r += periodMs) {
++    if (r > from) times.push(r);
++    if (periodMs <= 0) break;
++  }
++  return times;
++}
++
++/** Percentage points per hour the window used over the last `hours` of recorded readings. */
++export function memberBurnRate(window: TrendsQuotaWindow, now: number, hours: number): number {
++  const from = Math.max(now - hours * HOUR_MS, window.cycle_start_ms);
++  if (now <= from) return 0;
++  return Math.max(0, (window.used_percent - memberUsedAt(window, from, now)) / ((now - from) / HOUR_MS));
++}
++
++function poolRemainingAt(members: readonly QuotaPoolMember[], rates: readonly number[], t: number, now: number): number {
++  return members.reduce((sum, m, i) => sum + (100 - memberUsedAt(m.window, t, now, rates[i])), 0);
++}
++
++/** `burnHours` measures each member's burn over that recent span; without it the server's rate is used. */
++export function buildQuotaPool(members: readonly QuotaPoolMember[], now: number, burnHours?: number): QuotaPool | null {
++  if (members.length === 0) return null;
++  const rates = members.map((m) => (burnHours ? memberBurnRate(m.window, now, burnHours) : Math.max(0, m.window.burn_rate_per_hour ?? 0)));
++  const remainingAt = (t: number) => poolRemainingAt(members, rates, t, now);
++  const capacity = members.length * 100;
++  // Recorded part starts where every member has its own readings; projection runs 1.5 periods ahead.
++  const start = Math.min(now, Math.max(...members.map((m) => m.window.cycle_start_ms)));
++  const periodMs = Math.max(...members.map((m) => (m.window.period_hours ?? 5) * HOUR_MS));
++  const end = now + Math.round(periodMs * 1.5);
++
++  const resetsByTime = new Map<number, number>();
++  for (const m of members) for (const r of resetTimes(m.window, now, end)) resetsByTime.set(r, 0);
++  const resetInstants = [...resetsByTime.keys()].sort((a, b) => a - b);
++
++  const times = new Set<number>([start, now, end]);
++  const step = (end - start) / SAMPLES;
++  for (let i = 1; i < SAMPLES; i++) times.add(Math.round(start + i * step));
++  for (const m of members) for (const b of m.window.buckets) if (!b.is_forecast && b.end_ms > start && b.end_ms < now) times.add(b.end_ms);
++  // A reset is a vertical jump: sample just before and at the instant.
++  for (const r of resetInstants) { times.add(r - 1); times.add(r); }
++
++  const points: QuotaPoolPoint[] = [...times].sort((a, b) => a - b).map((t) => {
++    const value = remainingAt(t);
++    if (t < now) return { t, recorded: value };
++    if (t === now) return { t, recorded: value, projected: value };
++    return { t, projected: value };
++  });
++
++  const resets: QuotaPoolReset[] = resetInstants.map((t) => {
++    const after = remainingAt(t);
++    return { t, remaining: after, gain: after - remainingAt(t - 1) };
++  }).filter((r) => r.gain > 0.5);
++
++  const remaining = remainingAt(now);
++  const poolEmptyAt = points.find((p) => p.t > now && (p.projected ?? 1) <= 0)?.t;
++  let firstEmptyAt: number | undefined;
++  members.forEach(({ window }, i) => {
++    const exhaustAt = rates[i] > 0 ? now + ((100 - window.used_percent) / rates[i]) * HOUR_MS : undefined;
++    const at = window.used_percent >= 100 ? now : exhaustAt !== undefined && exhaustAt < window.cycle_reset_ms ? exhaustAt : undefined;
++    if (at !== undefined && (firstEmptyAt === undefined || at < firstEmptyAt)) firstEmptyAt = at;
++  });
++
++  return {
++    members: members.length,
++    capacity,
++    remaining,
++    burnPerHour: rates.reduce((sum, rate) => sum + rate, 0),
++    start,
++    end,
++    points,
++    resets,
++    poolEmptyAt,
++    firstEmptyAt,
++    nextReset: resets[0],
++  };
++}
+diff --git a/web/tests/logic/trends.test.ts b/web/tests/logic/trends.test.ts
+index cc2f682e..d804deef 100644
+--- a/web/tests/logic/trends.test.ts
++++ b/web/tests/logic/trends.test.ts
+@@ -770,3 +770,42 @@ test('canRefreshTrendsQuotaCredential and quotaNoticeState distinguish refresh e
+     { kind: 'stale', canRefreshQuota: false },
+   );
+ });
++
++test('quota pool sums remaining share, projects at the burn rate and refills at each reset', async () => {
++  const { buildQuotaPool, memberUsedAt, poolMembers } = await import('../../src/pages/trends/quotaPoolLogic');
++  const H = 3_600_000;
++  const now = 100 * H;
++  const window = (used: number, rate: number, resetInHours: number) => ({
++    window_id: 'w', period_hours: 24, cycle_start_ms: now - 10 * H, cycle_reset_ms: now + resetInHours * H,
++    used_percent: used, remaining_percent: 100 - used, status: 'normal', burn_rate_per_hour: rate,
++    current_requests: 0, current_net_tokens: 0, current_total_tokens: 0, current_cost_nanos: 0,
++    buckets: [{ start_ms: now - 10 * H, end_ms: now - 5 * H, used_percent: used / 2, delta_percent: 0, requests: 0, net_tokens: 0, total_tokens: 0, is_forecast: false }],
++    cycles: [],
++  });
++  const credential = (id: string, w: ReturnType<typeof window>) =>
++    ({ auth_index: id, provider: 'claude', account_label: id, status: 'active', observed_at_ms: now, windows: [w] }) as never;
++  const a = window(40, 5, 4);
++  const b = window(90, 10, 20);
++  const items = [credential('a', a), credential('b', b)];
++
++  assert.equal(memberUsedAt(a as never, now - 5 * H, now), 20, 'recorded reading before now');
++  assert.equal(memberUsedAt(a as never, now - 2.5 * H, now), 30, 'interpolated between readings');
++  assert.equal(memberUsedAt(a as never, now + 2 * H, now), 50, 'projected at 5%/h');
++  assert.equal(memberUsedAt(a as never, now + 4 * H, now), 0, 'refilled at its reset');
++  assert.equal(memberUsedAt(a as never, now + 6 * H, now), 10, 'next cycle burns at the same rate');
++
++  const pool = buildQuotaPool(poolMembers(items, 24), now)!;
++  assert.equal(pool.capacity, 200);
++  assert.equal(pool.remaining, 70);
++  assert.equal(pool.burnPerHour, 15);
++  assert.equal(pool.nextReset?.t, now + 4 * H);
++  assert.equal(Math.round(pool.nextReset!.gain), 60, 'a refills 60 points at its reset');
++  assert.equal(pool.poolEmptyAt, undefined, 'a refills before the pool runs dry');
++  assert.equal(pool.firstEmptyAt, now + 1 * H, 'b (90% used, 10%/h) runs out an hour before its reset');
++
++  // Measured burn: a went 20% -> 40% over the last 5h, so 4 points an hour over any span inside it.
++  const { memberBurnRate } = await import('../../src/pages/trends/quotaPoolLogic');
++  assert.equal(memberBurnRate(a as never, now, 3), 4);
++  assert.equal(buildQuotaPool(poolMembers(items, 24), now, 3)!.burnPerHour, memberBurnRate(a as never, now, 3) + memberBurnRate(b as never, now, 3));
++  assert.ok(pool.points.every((p) => (p.recorded ?? p.projected)! >= 0 && (p.recorded ?? p.projected)! <= 200));
++});

@@ -1,0 +1,95 @@
+name: build
+
+# Rebuild oh-my-cpa with the Quota pool chart whenever upstream releases (or the patch changes).
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  push:
+    branches: [main]
+    paths: ['patches/**', '.github/workflows/build.yml']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Upstream tag to build (default latest release)
+        required: false
+
+permissions:
+  contents: write
+
+concurrency: build
+
+env:
+  UPSTREAM: WizisCool/oh-my-cpa
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Pick upstream release
+        id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          tag="${INPUT_TAG:-$(gh api "repos/$UPSTREAM/releases/latest" --jq .tag_name)}"
+          patch="$(sha256sum patches/pool-chart.patch | cut -c1-7)"
+          release="${tag}-pool.${patch}"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+          if gh release view "$release" >/dev/null 2>&1; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "$release already built"
+          fi
+
+      - name: Check out upstream and apply the patch
+        if: steps.pick.outputs.skip != 'true'
+        run: |
+          git clone --quiet --filter=blob:none "https://github.com/$UPSTREAM.git" up
+          git -C up -c advice.detachedHead=false checkout --quiet "${{ steps.pick.outputs.tag }}"
+          git -C up apply --3way "$GITHUB_WORKSPACE/patches/pool-chart.patch"
+
+      - if: steps.pick.outputs.skip != 'true'
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        with:
+          go-version-file: up/go.mod
+          cache-dependency-path: up/go.sum
+      - if: steps.pick.outputs.skip != 'true'
+        uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86
+        with:
+          package_json_file: up/package.json
+      - if: steps.pick.outputs.skip != 'true'
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version-file: up/package.json
+          cache: pnpm
+          cache-dependency-path: up/pnpm-lock.yaml
+
+      - name: Check and build
+        if: steps.pick.outputs.skip != 'true'
+        working-directory: up
+        env:
+          TAG: ${{ steps.pick.outputs.tag }}
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --dir web type-check
+          pnpm exec vitest run --config web/vitest.config.ts web/tests/logic/trends.test.ts
+          pnpm build
+          mod=github.com/oh-my-cpa/oh-my-cpa/internal/config
+          CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath \
+            -ldflags "-s -w -X $mod.BuildVersion=$TAG -X $mod.BuildCommit=$(git rev-parse HEAD) -X $mod.BuiltAt=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            -o ../dist/oh-my-cpa ./cmd/oh-my-cpa
+          cd ../dist
+          tar czf oh-my-cpa_linux_arm64.tar.gz oh-my-cpa
+          sha256sum oh-my-cpa_linux_arm64.tar.gz > checksums.txt
+
+      - name: Publish release
+        if: steps.pick.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.pick.outputs.release }}" dist/oh-my-cpa_linux_arm64.tar.gz dist/checksums.txt \
+            --title "${{ steps.pick.outputs.release }}" \
+            --notes "Upstream ${{ steps.pick.outputs.tag }} of $UPSTREAM with the Quota pool chart (patches/pool-chart.patch)." \
+            --latest

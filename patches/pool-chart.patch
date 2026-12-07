@@ -1,119 +1,9 @@
-diff --git a/web/src/i18n/locales/en/trends.ts b/web/src/i18n/locales/en/trends.ts
-index 638dd73e..65d2a33c 100644
---- a/web/src/i18n/locales/en/trends.ts
-+++ b/web/src/i18n/locales/en/trends.ts
-@@ -188,4 +188,17 @@ export default {
-   'trends.stability.drawer.unfilterable': 'This identifier is redacted and cannot be matched to request records',
-   'trends.stability.drawer.lookup_unavailable': 'Matching request records cannot be queried for this scope',
-   'trends.stability.drawer.more_in_requests': 'Showing the latest {n} records; open Request records for the full list.',
-+  'trends.pool.title': 'Quota pool',
-+  'trends.pool.accounts': '{n} accounts',
-+  'trends.pool.remaining': 'Remaining',
-+  'trends.pool.of_capacity': 'of {n}',
-+  'trends.pool.pool_empty': 'Pool empty',
-+  'trends.pool.not_by': 'Not by {at}',
-+  'trends.pool.first_empty': 'First empty',
-+  'trends.pool.none_before_reset': 'None before reset',
-+  'trends.pool.next_reset': 'Next reset',
-+  'trends.pool.recorded': 'Recorded',
-+  'trends.pool.projected': 'Projected',
-+  'trends.pool.burn_last': 'Burn, last {n}h',
-+  'trends.pool.now': 'Now',
- } satisfies Translation<typeof source>;
-diff --git a/web/src/i18n/locales/ms/trends.ts b/web/src/i18n/locales/ms/trends.ts
-index fc107ebf..c5363452 100644
---- a/web/src/i18n/locales/ms/trends.ts
-+++ b/web/src/i18n/locales/ms/trends.ts
-@@ -188,4 +188,17 @@ export default {
-   'trends.stability.drawer.unfilterable': 'Pengecam ini telah disunting dan tidak dapat dipadankan dengan rekod permintaan',
-   'trends.stability.drawer.lookup_unavailable': 'Rekod permintaan sepadan tidak dapat ditanya untuk skop ini',
-   'trends.stability.drawer.more_in_requests': 'Menunjukkan {n} rekod terkini; buka Rekod permintaan untuk senarai penuh.',
-+  'trends.pool.title': 'Kumpulan kuota',
-+  'trends.pool.accounts': '{n} akaun',
-+  'trends.pool.remaining': 'Baki',
-+  'trends.pool.of_capacity': 'daripada {n}',
-+  'trends.pool.pool_empty': 'Kumpulan habis',
-+  'trends.pool.not_by': 'Tidak sebelum {at}',
-+  'trends.pool.first_empty': 'Habis pertama',
-+  'trends.pool.none_before_reset': 'Tiada sebelum set semula',
-+  'trends.pool.next_reset': 'Set semula seterusnya',
-+  'trends.pool.recorded': 'Direkod',
-+  'trends.pool.projected': 'Unjuran',
-+  'trends.pool.burn_last': 'Penggunaan, {n}j terakhir',
-+  'trends.pool.now': 'Kini',
- } satisfies Translation<typeof source>;
-diff --git a/web/src/i18n/locales/vi/trends.ts b/web/src/i18n/locales/vi/trends.ts
-index f2ab6d61..adb54535 100644
---- a/web/src/i18n/locales/vi/trends.ts
-+++ b/web/src/i18n/locales/vi/trends.ts
-@@ -188,4 +188,17 @@ export default {
-   'trends.stability.drawer.unfilterable': 'Định danh này đã bị ẩn nên không thể đối chiếu với bản ghi request',
-   'trends.stability.drawer.lookup_unavailable': 'Không thể truy vấn bản ghi request phù hợp cho phạm vi này',
-   'trends.stability.drawer.more_in_requests': 'Đang hiển thị {n} bản ghi mới nhất; mở Bản ghi request để xem toàn bộ.',
-+  'trends.pool.title': 'Nhóm hạn mức',
-+  'trends.pool.accounts': '{n} tài khoản',
-+  'trends.pool.remaining': 'Còn lại',
-+  'trends.pool.of_capacity': 'trên {n}',
-+  'trends.pool.pool_empty': 'Nhóm cạn',
-+  'trends.pool.not_by': 'Không trước {at}',
-+  'trends.pool.first_empty': 'Cạn đầu tiên',
-+  'trends.pool.none_before_reset': 'Không có trước khi đặt lại',
-+  'trends.pool.next_reset': 'Lần đặt lại tới',
-+  'trends.pool.recorded': 'Đã ghi',
-+  'trends.pool.projected': 'Dự báo',
-+  'trends.pool.burn_last': 'Tiêu hao, {n} giờ qua',
-+  'trends.pool.now': 'Hiện tại',
- } satisfies Translation<typeof source>;
-diff --git a/web/src/i18n/locales/zh-Hant/trends.ts b/web/src/i18n/locales/zh-Hant/trends.ts
-index 665787d6..72ce241c 100644
---- a/web/src/i18n/locales/zh-Hant/trends.ts
-+++ b/web/src/i18n/locales/zh-Hant/trends.ts
-@@ -188,4 +188,17 @@ export default {
-   'trends.stability.drawer.unfilterable': '目前對象的識別碼已去識別化，無法直接關聯請求記錄',
-   'trends.stability.drawer.lookup_unavailable': '目前範圍無法直接查詢符合的請求記錄',
-   'trends.stability.drawer.more_in_requests': '此處展示最近 {n} 條，完整清單請在請求記錄中查看。',
-+  'trends.pool.title': '配額池',
-+  'trends.pool.accounts': '{n} 個帳號',
-+  'trends.pool.remaining': '剩餘',
-+  'trends.pool.of_capacity': '共 {n}',
-+  'trends.pool.pool_empty': '配額池耗盡',
-+  'trends.pool.not_by': '{at} 前不會',
-+  'trends.pool.first_empty': '首個耗盡',
-+  'trends.pool.none_before_reset': '重置前無',
-+  'trends.pool.next_reset': '下次重置',
-+  'trends.pool.recorded': '已記錄',
-+  'trends.pool.projected': '預測',
-+  'trends.pool.burn_last': '近 {n} 小時消耗',
-+  'trends.pool.now': '現在',
- } satisfies Translation<typeof source>;
-diff --git a/web/src/i18n/locales/zh/trends.ts b/web/src/i18n/locales/zh/trends.ts
-index a20297b6..808d40d0 100644
---- a/web/src/i18n/locales/zh/trends.ts
-+++ b/web/src/i18n/locales/zh/trends.ts
-@@ -185,4 +185,17 @@ export default {
-   'trends.stability.drawer.unfilterable': '当前对象的标识已脱敏，无法直接关联请求记录',
-   'trends.stability.drawer.lookup_unavailable': '当前范围无法直接查询匹配的请求记录',
-   'trends.stability.drawer.more_in_requests': '此处展示最近 {n} 条，完整列表请在请求记录中查看。',
-+  'trends.pool.title': '配额池',
-+  'trends.pool.accounts': '{n} 个账号',
-+  'trends.pool.remaining': '剩余',
-+  'trends.pool.of_capacity': '共 {n}',
-+  'trends.pool.pool_empty': '配额池耗尽',
-+  'trends.pool.not_by': '{at} 前不会',
-+  'trends.pool.first_empty': '首个耗尽',
-+  'trends.pool.none_before_reset': '重置前无',
-+  'trends.pool.next_reset': '下次重置',
-+  'trends.pool.recorded': '已记录',
-+  'trends.pool.projected': '预测',
-+  'trends.pool.burn_last': '近 {n} 小时消耗',
-+  'trends.pool.now': '现在',
- };
-diff --git a/web/src/pages/trends/TrendsPage.tsx b/web/src/pages/trends/TrendsPage.tsx
-index e2577c9b..3d722e3e 100644
---- a/web/src/pages/trends/TrendsPage.tsx
-+++ b/web/src/pages/trends/TrendsPage.tsx
-@@ -43,6 +43,7 @@ import { useIsRouteActive, useIsRoutePollingActive } from '../../performance/rou
- import { isDemoMode } from '../../types/demoMode';
+diff --git a/apps/web/src/features/trends/TrendsPage.tsx b/apps/web/src/features/trends/TrendsPage.tsx
+index 0d46706d..8ac88fae 100644
+--- a/apps/web/src/features/trends/TrendsPage.tsx
++++ b/apps/web/src/features/trends/TrendsPage.tsx
+@@ -43,6 +43,7 @@ import { useIsRouteActive, useIsRoutePollingActive } from '../../shared/performa
+ import { isDemoMode } from '../../shared/types/demoMode';
  import { InsightsRangeControl } from '../insights/components/InsightsRangeControl';
  import { QuotaBurnPanel } from './components/QuotaBurnPanel';
 +import { QuotaPoolPanel } from './components/QuotaPoolPanel';
@@ -128,27 +18,27 @@ index e2577c9b..3d722e3e 100644
        {!isUsageUncaptured && usageQuery.isError && (
          <LoadFailure tone="warning" title={t('trends.error_title')} error={usageQuery.error} onRetry={() => void usageQuery.refetch()} />
        )}
-diff --git a/web/src/pages/trends/components/QuotaPoolPanel.tsx b/web/src/pages/trends/components/QuotaPoolPanel.tsx
+diff --git a/apps/web/src/features/trends/components/QuotaPoolPanel.tsx b/apps/web/src/features/trends/components/QuotaPoolPanel.tsx
 new file mode 100644
-index 00000000..04f7ea56
+index 00000000..98dd9921
 --- /dev/null
-+++ b/web/src/pages/trends/components/QuotaPoolPanel.tsx
++++ b/apps/web/src/features/trends/components/QuotaPoolPanel.tsx
 @@ -0,0 +1,203 @@
 +import React from 'react';
 +import { Area, CartesianGrid, ComposedChart, Line, ReferenceDot, ReferenceLine, XAxis, YAxis } from 'recharts';
-+import { ChartContainer, type ChartConfig } from '@/components/ui/chart';
-+import { Segmented } from '@/components/ui/segmented';
-+import { Panel } from '../../../components/common/Panel';
-+import { PanelTitle } from '../../../components/common/PanelTitle';
-+import { CredentialMark } from '../../../components/LobeIcon';
-+import { usePluginMultiPortalKeys, usePluginOAuthLogos } from '../../../hooks/usePluginOAuthLogos';
-+import { credentialBrandIdentity } from '../../../types/credentialIdentity';
-+import { providerDisplayName } from '../../../types/providerMetadata';
-+import type { TrendsQuotaCredential, TrendsQuotaResponse } from '../../../types/trends';
-+import { useT } from '../../../i18n';
-+import { useTheme } from '../../../theme/ThemeContext';
-+import dayjs from '../../../utils/time';
-+import { useTimeZone } from '../../../utils/TimeZoneProvider';
++import { ChartContainer, type ChartConfig } from '@/shared/components/ui/chart';
++import { Segmented } from '@/shared/components/ui/segmented';
++import { Panel } from '../../../shared/components/common/Panel';
++import { PanelTitle } from '../../../shared/components/common/PanelTitle';
++import { CredentialMark } from '../../../shared/components/LobeIcon';
++import { usePluginMultiPortalKeys, usePluginOAuthLogos } from '../../../shared/hooks/usePluginOAuthLogos';
++import { credentialBrandIdentity } from '../../../shared/types/credentialIdentity';
++import { providerDisplayName } from '../../../shared/types/providerMetadata';
++import type { TrendsQuotaCredential, TrendsQuotaResponse } from '../../../shared/types/trends';
++import { useT } from '../../../shared/i18n';
++import { useTheme } from '../../../shared/theme/ThemeContext';
++import dayjs from '../../../shared/utils/time';
++import { useTimeZone } from '../../../shared/utils/TimeZoneProvider';
 +import { formatPercent } from '../trendsLogic';
 +import { buildQuotaPool, groupQuotaByProvider, poolMembers, poolPeriods } from '../quotaPoolLogic';
 +import styles from '../trends.module.css';
@@ -337,13 +227,13 @@ index 00000000..04f7ea56
 +    </Panel>
 +  );
 +};
-diff --git a/web/src/pages/trends/quotaPoolLogic.ts b/web/src/pages/trends/quotaPoolLogic.ts
+diff --git a/apps/web/src/features/trends/quotaPoolLogic.ts b/apps/web/src/features/trends/quotaPoolLogic.ts
 new file mode 100644
-index 00000000..57b0170a
+index 00000000..3393c3de
 --- /dev/null
-+++ b/web/src/pages/trends/quotaPoolLogic.ts
++++ b/apps/web/src/features/trends/quotaPoolLogic.ts
 @@ -0,0 +1,182 @@
-+import type { TrendsQuotaCredential, TrendsQuotaWindow } from '../../types/trends';
++import type { TrendsQuotaCredential, TrendsQuotaWindow } from '../../shared/types/trends';
 +import { chartableWindows } from './trendsLogic';
 +
 +const HOUR_MS = 3_600_000;
@@ -525,17 +415,127 @@ index 00000000..57b0170a
 +    nextReset: resets[0],
 +  };
 +}
-diff --git a/web/tests/logic/trends.test.ts b/web/tests/logic/trends.test.ts
-index cc2f682e..d804deef 100644
---- a/web/tests/logic/trends.test.ts
-+++ b/web/tests/logic/trends.test.ts
-@@ -770,3 +770,42 @@ test('canRefreshTrendsQuotaCredential and quotaNoticeState distinguish refresh e
+diff --git a/apps/web/src/shared/i18n/locales/en/trends.ts b/apps/web/src/shared/i18n/locales/en/trends.ts
+index 638dd73e..65d2a33c 100644
+--- a/apps/web/src/shared/i18n/locales/en/trends.ts
++++ b/apps/web/src/shared/i18n/locales/en/trends.ts
+@@ -188,4 +188,17 @@ export default {
+   'trends.stability.drawer.unfilterable': 'This identifier is redacted and cannot be matched to request records',
+   'trends.stability.drawer.lookup_unavailable': 'Matching request records cannot be queried for this scope',
+   'trends.stability.drawer.more_in_requests': 'Showing the latest {n} records; open Request records for the full list.',
++  'trends.pool.title': 'Quota pool',
++  'trends.pool.accounts': '{n} accounts',
++  'trends.pool.remaining': 'Remaining',
++  'trends.pool.of_capacity': 'of {n}',
++  'trends.pool.pool_empty': 'Pool empty',
++  'trends.pool.not_by': 'Not by {at}',
++  'trends.pool.first_empty': 'First empty',
++  'trends.pool.none_before_reset': 'None before reset',
++  'trends.pool.next_reset': 'Next reset',
++  'trends.pool.recorded': 'Recorded',
++  'trends.pool.projected': 'Projected',
++  'trends.pool.burn_last': 'Burn, last {n}h',
++  'trends.pool.now': 'Now',
+ } satisfies Translation<typeof source>;
+diff --git a/apps/web/src/shared/i18n/locales/ms/trends.ts b/apps/web/src/shared/i18n/locales/ms/trends.ts
+index fc107ebf..c5363452 100644
+--- a/apps/web/src/shared/i18n/locales/ms/trends.ts
++++ b/apps/web/src/shared/i18n/locales/ms/trends.ts
+@@ -188,4 +188,17 @@ export default {
+   'trends.stability.drawer.unfilterable': 'Pengecam ini telah disunting dan tidak dapat dipadankan dengan rekod permintaan',
+   'trends.stability.drawer.lookup_unavailable': 'Rekod permintaan sepadan tidak dapat ditanya untuk skop ini',
+   'trends.stability.drawer.more_in_requests': 'Menunjukkan {n} rekod terkini; buka Rekod permintaan untuk senarai penuh.',
++  'trends.pool.title': 'Kumpulan kuota',
++  'trends.pool.accounts': '{n} akaun',
++  'trends.pool.remaining': 'Baki',
++  'trends.pool.of_capacity': 'daripada {n}',
++  'trends.pool.pool_empty': 'Kumpulan habis',
++  'trends.pool.not_by': 'Tidak sebelum {at}',
++  'trends.pool.first_empty': 'Habis pertama',
++  'trends.pool.none_before_reset': 'Tiada sebelum set semula',
++  'trends.pool.next_reset': 'Set semula seterusnya',
++  'trends.pool.recorded': 'Direkod',
++  'trends.pool.projected': 'Unjuran',
++  'trends.pool.burn_last': 'Penggunaan, {n}j terakhir',
++  'trends.pool.now': 'Kini',
+ } satisfies Translation<typeof source>;
+diff --git a/apps/web/src/shared/i18n/locales/vi/trends.ts b/apps/web/src/shared/i18n/locales/vi/trends.ts
+index f2ab6d61..adb54535 100644
+--- a/apps/web/src/shared/i18n/locales/vi/trends.ts
++++ b/apps/web/src/shared/i18n/locales/vi/trends.ts
+@@ -188,4 +188,17 @@ export default {
+   'trends.stability.drawer.unfilterable': 'Định danh này đã bị ẩn nên không thể đối chiếu với bản ghi request',
+   'trends.stability.drawer.lookup_unavailable': 'Không thể truy vấn bản ghi request phù hợp cho phạm vi này',
+   'trends.stability.drawer.more_in_requests': 'Đang hiển thị {n} bản ghi mới nhất; mở Bản ghi request để xem toàn bộ.',
++  'trends.pool.title': 'Nhóm hạn mức',
++  'trends.pool.accounts': '{n} tài khoản',
++  'trends.pool.remaining': 'Còn lại',
++  'trends.pool.of_capacity': 'trên {n}',
++  'trends.pool.pool_empty': 'Nhóm cạn',
++  'trends.pool.not_by': 'Không trước {at}',
++  'trends.pool.first_empty': 'Cạn đầu tiên',
++  'trends.pool.none_before_reset': 'Không có trước khi đặt lại',
++  'trends.pool.next_reset': 'Lần đặt lại tới',
++  'trends.pool.recorded': 'Đã ghi',
++  'trends.pool.projected': 'Dự báo',
++  'trends.pool.burn_last': 'Tiêu hao, {n} giờ qua',
++  'trends.pool.now': 'Hiện tại',
+ } satisfies Translation<typeof source>;
+diff --git a/apps/web/src/shared/i18n/locales/zh-Hant/trends.ts b/apps/web/src/shared/i18n/locales/zh-Hant/trends.ts
+index 665787d6..72ce241c 100644
+--- a/apps/web/src/shared/i18n/locales/zh-Hant/trends.ts
++++ b/apps/web/src/shared/i18n/locales/zh-Hant/trends.ts
+@@ -188,4 +188,17 @@ export default {
+   'trends.stability.drawer.unfilterable': '目前對象的識別碼已去識別化，無法直接關聯請求記錄',
+   'trends.stability.drawer.lookup_unavailable': '目前範圍無法直接查詢符合的請求記錄',
+   'trends.stability.drawer.more_in_requests': '此處展示最近 {n} 條，完整清單請在請求記錄中查看。',
++  'trends.pool.title': '配額池',
++  'trends.pool.accounts': '{n} 個帳號',
++  'trends.pool.remaining': '剩餘',
++  'trends.pool.of_capacity': '共 {n}',
++  'trends.pool.pool_empty': '配額池耗盡',
++  'trends.pool.not_by': '{at} 前不會',
++  'trends.pool.first_empty': '首個耗盡',
++  'trends.pool.none_before_reset': '重置前無',
++  'trends.pool.next_reset': '下次重置',
++  'trends.pool.recorded': '已記錄',
++  'trends.pool.projected': '預測',
++  'trends.pool.burn_last': '近 {n} 小時消耗',
++  'trends.pool.now': '現在',
+ } satisfies Translation<typeof source>;
+diff --git a/apps/web/src/shared/i18n/locales/zh/trends.ts b/apps/web/src/shared/i18n/locales/zh/trends.ts
+index a20297b6..808d40d0 100644
+--- a/apps/web/src/shared/i18n/locales/zh/trends.ts
++++ b/apps/web/src/shared/i18n/locales/zh/trends.ts
+@@ -185,4 +185,17 @@ export default {
+   'trends.stability.drawer.unfilterable': '当前对象的标识已脱敏，无法直接关联请求记录',
+   'trends.stability.drawer.lookup_unavailable': '当前范围无法直接查询匹配的请求记录',
+   'trends.stability.drawer.more_in_requests': '此处展示最近 {n} 条，完整列表请在请求记录中查看。',
++  'trends.pool.title': '配额池',
++  'trends.pool.accounts': '{n} 个账号',
++  'trends.pool.remaining': '剩余',
++  'trends.pool.of_capacity': '共 {n}',
++  'trends.pool.pool_empty': '配额池耗尽',
++  'trends.pool.not_by': '{at} 前不会',
++  'trends.pool.first_empty': '首个耗尽',
++  'trends.pool.none_before_reset': '重置前无',
++  'trends.pool.next_reset': '下次重置',
++  'trends.pool.recorded': '已记录',
++  'trends.pool.projected': '预测',
++  'trends.pool.burn_last': '近 {n} 小时消耗',
++  'trends.pool.now': '现在',
+ };
+diff --git a/apps/web/tests/logic/trends.test.ts b/apps/web/tests/logic/trends.test.ts
+index 9f67e40b..812b45c5 100644
+--- a/apps/web/tests/logic/trends.test.ts
++++ b/apps/web/tests/logic/trends.test.ts
+@@ -782,3 +782,42 @@ test('canRefreshTrendsQuotaCredential and quotaNoticeState distinguish refresh e
      { kind: 'stale', canRefreshQuota: false },
    );
  });
 +
 +test('quota pool sums remaining share, projects at the burn rate and refills at each reset', async () => {
-+  const { buildQuotaPool, memberUsedAt, poolMembers } = await import('../../src/pages/trends/quotaPoolLogic');
++  const { buildQuotaPool, memberUsedAt, poolMembers } = await import('../../src/features/trends/quotaPoolLogic');
 +  const H = 3_600_000;
 +  const now = 100 * H;
 +  const window = (used: number, rate: number, resetInHours: number) => ({
@@ -567,7 +567,7 @@ index cc2f682e..d804deef 100644
 +  assert.equal(pool.firstEmptyAt, now + 1 * H, 'b (90% used, 10%/h) runs out an hour before its reset');
 +
 +  // Measured burn: a went 20% -> 40% over the last 5h, so 4 points an hour over any span inside it.
-+  const { memberBurnRate } = await import('../../src/pages/trends/quotaPoolLogic');
++  const { memberBurnRate } = await import('../../src/features/trends/quotaPoolLogic');
 +  assert.equal(memberBurnRate(a as never, now, 3), 4);
 +  assert.equal(buildQuotaPool(poolMembers(items, 24), now, 3)!.burnPerHour, memberBurnRate(a as never, now, 3) + memberBurnRate(b as never, now, 3));
 +  assert.ok(pool.points.every((p) => (p.recorded ?? p.projected)! >= 0 && (p.recorded ?? p.projected)! <= 200));

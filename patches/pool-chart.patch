@@ -1,5 +1,5 @@
 diff --git a/apps/web/src/features/trends/TrendsPage.tsx b/apps/web/src/features/trends/TrendsPage.tsx
-index 0d46706d..8ac88fae 100644
+index 4510a006..093d83b7 100644
 --- a/apps/web/src/features/trends/TrendsPage.tsx
 +++ b/apps/web/src/features/trends/TrendsPage.tsx
 @@ -43,6 +43,7 @@ import { useIsRouteActive, useIsRoutePollingActive } from '../../shared/performa
@@ -10,7 +10,7 @@ index 0d46706d..8ac88fae 100644
  import { PerformancePanel } from './components/PerformancePanel';
  import { MoversPanel } from './components/MoversPanel';
  import { StabilityPanel } from './components/StabilityPanel';
-@@ -591,6 +592,7 @@ export const TrendsPage: React.FC = () => {
+@@ -595,6 +596,7 @@ export const TrendsPage: React.FC = () => {
          nowMs={quotaNowMs}
          resolveNowMs={resolveQuotaNowMs}
        />
@@ -416,13 +416,13 @@ index 00000000..3393c3de
 +  };
 +}
 diff --git a/apps/web/src/shared/i18n/locales/en/trends.ts b/apps/web/src/shared/i18n/locales/en/trends.ts
-index 638dd73e..65d2a33c 100644
+index fa11a5a2..ec3bb075 100644
 --- a/apps/web/src/shared/i18n/locales/en/trends.ts
 +++ b/apps/web/src/shared/i18n/locales/en/trends.ts
 @@ -188,4 +188,17 @@ export default {
    'trends.stability.drawer.unfilterable': 'This identifier is redacted and cannot be matched to request records',
    'trends.stability.drawer.lookup_unavailable': 'Matching request records cannot be queried for this scope',
-   'trends.stability.drawer.more_in_requests': 'Showing the latest {n} records; open Request records for the full list.',
+   'trends.stability.drawer.more_in_requests': 'Showing the latest {n} records; open Request Records for the full list.',
 +  'trends.pool.title': 'Quota pool',
 +  'trends.pool.accounts': '{n} accounts',
 +  'trends.pool.remaining': 'Remaining',
@@ -438,13 +438,13 @@ index 638dd73e..65d2a33c 100644
 +  'trends.pool.now': 'Now',
  } satisfies Translation<typeof source>;
 diff --git a/apps/web/src/shared/i18n/locales/ms/trends.ts b/apps/web/src/shared/i18n/locales/ms/trends.ts
-index fc107ebf..c5363452 100644
+index 8b198561..2a992fd8 100644
 --- a/apps/web/src/shared/i18n/locales/ms/trends.ts
 +++ b/apps/web/src/shared/i18n/locales/ms/trends.ts
 @@ -188,4 +188,17 @@ export default {
-   'trends.stability.drawer.unfilterable': 'Pengecam ini telah disunting dan tidak dapat dipadankan dengan rekod permintaan',
-   'trends.stability.drawer.lookup_unavailable': 'Rekod permintaan sepadan tidak dapat ditanya untuk skop ini',
-   'trends.stability.drawer.more_in_requests': 'Menunjukkan {n} rekod terkini; buka Rekod permintaan untuk senarai penuh.',
+   'trends.stability.drawer.unfilterable': 'Pengecam ini disembunyikan dan tidak dapat dipadankan dengan peristiwa permintaan',
+   'trends.stability.drawer.lookup_unavailable': 'Peristiwa permintaan sepadan tidak dapat dicari untuk skop ini',
+   'trends.stability.drawer.more_in_requests': 'Menunjukkan {n} rekod terkini; buka Rekod Permintaan untuk senarai penuh.',
 +  'trends.pool.title': 'Kumpulan kuota',
 +  'trends.pool.accounts': '{n} akaun',
 +  'trends.pool.remaining': 'Baki',
@@ -459,14 +459,37 @@ index fc107ebf..c5363452 100644
 +  'trends.pool.burn_last': 'Penggunaan, {n}j terakhir',
 +  'trends.pool.now': 'Kini',
  } satisfies Translation<typeof source>;
+diff --git a/apps/web/src/shared/i18n/locales/ru/trends.ts b/apps/web/src/shared/i18n/locales/ru/trends.ts
+index 965ea2bb..1e6232f3 100644
+--- a/apps/web/src/shared/i18n/locales/ru/trends.ts
++++ b/apps/web/src/shared/i18n/locales/ru/trends.ts
+@@ -182,4 +182,17 @@ export default {
+   'trends.stability.drawer.unfilterable': 'Этот идентификатор скрыт, и его нельзя сопоставить с записями запросов',
+   'trends.stability.drawer.lookup_unavailable': 'Запросы подходящих записей недоступны для этой области',
+   'trends.stability.drawer.more_in_requests': 'Показаны последние {n} записей; полный список — в разделе «Записи запросов».',
++  'trends.pool.title': 'Пул квот',
++  'trends.pool.accounts': '{n} аккаунтов',
++  'trends.pool.remaining': 'Осталось',
++  'trends.pool.of_capacity': 'из {n}',
++  'trends.pool.pool_empty': 'Пул исчерпан',
++  'trends.pool.not_by': 'Не к {at}',
++  'trends.pool.first_empty': 'Первым исчерпается',
++  'trends.pool.none_before_reset': 'Нет до сброса',
++  'trends.pool.next_reset': 'Следующий сброс',
++  'trends.pool.recorded': 'Записано',
++  'trends.pool.projected': 'Прогноз',
++  'trends.pool.burn_last': 'Расход, последние {n} ч',
++  'trends.pool.now': 'Сейчас',
+ } satisfies Translation<typeof source>;
+\ No newline at end of file
 diff --git a/apps/web/src/shared/i18n/locales/vi/trends.ts b/apps/web/src/shared/i18n/locales/vi/trends.ts
-index f2ab6d61..adb54535 100644
+index 89c42429..be2a6771 100644
 --- a/apps/web/src/shared/i18n/locales/vi/trends.ts
 +++ b/apps/web/src/shared/i18n/locales/vi/trends.ts
 @@ -188,4 +188,17 @@ export default {
    'trends.stability.drawer.unfilterable': 'Định danh này đã bị ẩn nên không thể đối chiếu với bản ghi request',
    'trends.stability.drawer.lookup_unavailable': 'Không thể truy vấn bản ghi request phù hợp cho phạm vi này',
-   'trends.stability.drawer.more_in_requests': 'Đang hiển thị {n} bản ghi mới nhất; mở Bản ghi request để xem toàn bộ.',
+   'trends.stability.drawer.more_in_requests': 'Đang hiển thị {n} bản ghi mới nhất; mở bản ghi request để xem toàn bộ.',
 +  'trends.pool.title': 'Nhóm hạn mức',
 +  'trends.pool.accounts': '{n} tài khoản',
 +  'trends.pool.remaining': 'Còn lại',
@@ -482,7 +505,7 @@ index f2ab6d61..adb54535 100644
 +  'trends.pool.now': 'Hiện tại',
  } satisfies Translation<typeof source>;
 diff --git a/apps/web/src/shared/i18n/locales/zh-Hant/trends.ts b/apps/web/src/shared/i18n/locales/zh-Hant/trends.ts
-index 665787d6..72ce241c 100644
+index bf1218aa..37d6e530 100644
 --- a/apps/web/src/shared/i18n/locales/zh-Hant/trends.ts
 +++ b/apps/web/src/shared/i18n/locales/zh-Hant/trends.ts
 @@ -188,4 +188,17 @@ export default {
@@ -504,7 +527,7 @@ index 665787d6..72ce241c 100644
 +  'trends.pool.now': '現在',
  } satisfies Translation<typeof source>;
 diff --git a/apps/web/src/shared/i18n/locales/zh/trends.ts b/apps/web/src/shared/i18n/locales/zh/trends.ts
-index a20297b6..808d40d0 100644
+index d91dc583..d9c8d10e 100644
 --- a/apps/web/src/shared/i18n/locales/zh/trends.ts
 +++ b/apps/web/src/shared/i18n/locales/zh/trends.ts
 @@ -185,4 +185,17 @@ export default {
@@ -526,10 +549,10 @@ index a20297b6..808d40d0 100644
 +  'trends.pool.now': '现在',
  };
 diff --git a/apps/web/tests/logic/trends.test.ts b/apps/web/tests/logic/trends.test.ts
-index 9f67e40b..812b45c5 100644
+index ecb5a1fe..aeb4bbe3 100644
 --- a/apps/web/tests/logic/trends.test.ts
 +++ b/apps/web/tests/logic/trends.test.ts
-@@ -782,3 +782,42 @@ test('canRefreshTrendsQuotaCredential and quotaNoticeState distinguish refresh e
+@@ -815,3 +815,42 @@ test('canRefreshTrendsQuotaCredential and quotaNoticeState distinguish refresh e
      { kind: 'stale', canRefreshQuota: false },
    );
  });
